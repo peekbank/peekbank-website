@@ -1,5 +1,28 @@
 [
  {
+  "table": "datasets",
+  "column": "dataset_aux_data",
+  "entries": [
+   {
+    "name": "cdi_item_map",
+    "type": "JSON",
+    "description": "stimulus labels that differ from the CDI item they stand for, e.g. doggy for dog (from release 2026.3)",
+    "children": [
+     {
+      "name": "label",
+      "type": "string array",
+      "description": "original_stimulus_label of a stimulus in the dataset"
+     },
+     {
+      "name": "item",
+      "type": "string array",
+      "description": "the cdi_items item that label stands for, at the same position"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "table": "subjects",
   "column": "subject_aux_data",
   "entries": [
@@ -37,6 +60,73 @@
       "name": "language",
       "type": "string",
       "description": "CDI language (in Wordbank format)"
+     }
+    ]
+   },
+   {
+    "name": "cdi_items",
+    "type": "JSON",
+    "description": "item-level CDI answers, one record per form a parent filled in (from release 2026.3)",
+    "children": [
+     {
+      "name": "instrument_type",
+      "type": "string",
+      "description": "CDI form used (wg, ws, wgshort or wsshort), or custom for a study's own word list"
+     },
+     {
+      "name": "short_form_version",
+      "type": "string",
+      "description": "which WS short form (A or B), on wsshort records only"
+     },
+     {
+      "name": "language",
+      "type": "string",
+      "description": "CDI language (in Wordbank format)"
+     },
+     {
+      "name": "age",
+      "type": "numeric",
+      "description": "age of the participant in months when the form was filled in"
+     },
+     {
+      "name": "source",
+      "type": "string",
+      "description": "where the answers come from: raw_data (the lab's data) or wordbank"
+     },
+     {
+      "name": "wordbank_version",
+      "type": "string",
+      "description": "Wordbank release the item ids (and, for source wordbank, the answers) come from; standard forms only"
+     },
+     {
+      "name": "items",
+      "type": "JSON",
+      "description": "the answers, as arrays of equal length with one position per word; a word not listed was not asked"
+     },
+     {
+      "name": "items.item",
+      "type": "string array",
+      "description": "the word as on the form, or as the study asked it"
+     },
+     {
+      "name": "items.wordbank_item_id",
+      "type": "string array",
+      "description": "Wordbank's id for the word (standard forms only)"
+     },
+     {
+      "name": "items.understands",
+      "type": "boolean array",
+      "description": "whether the parent says the child understands the word (null where not asked or unknown)"
+     },
+     {
+      "name": "items.produces",
+      "type": "boolean array",
+      "description": "whether the parent says the child says the word (null where not asked or unknown)"
+     },
+     {
+      "name": "items.raw_value",
+      "type": "string array",
+      "description": "the answer as the lab recorded it (custom lists only)"
      }
     ]
    },

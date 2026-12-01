@@ -192,7 +192,7 @@ peekbank_releases()
 
 Turns one key of a table's `*_aux_data` JSON into rows and returns a tibble.
 
-E.g., for `pb$subjects`, a subject with three CDI scores gets three rows in the output, each with that subject's columns plus the fields of one score. Subjects without the key are dropped. A key holding a single value, like `native_language_non_iso`, becomes one column named after it.
+E.g., for `pb$subjects`, a subject with three CDI scores gets three rows in the output, each with that subject's columns plus the fields of one score. Subjects without the key are dropped. A key holding a single value, like `native_language_non_iso`, becomes one column named after it. Arrays inside a record give one row per position: `cdi_items` gives one row per word, with columns like `item` and `understands` and the form's fields repeated on each row.
 
 
 See [codebook](../../peekbank/codebook/#auxiliary-data) for compatible versions and keys.
@@ -337,5 +337,82 @@ Running the code example above turns them into two rows. The administration at 1
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1488 | 936 | 18 | … | English (American) | wg | comp | 18 | 83 | … |
 | 1488 | 936 | 18 | … | English (American) | wg | prod | 18 | 17 | … |
+
+</details>
+
+### nearest_cdi_items()
+
+Adds item-level CDI answers for each trial's target and distractor word to a given table, adding `target_cdi_item`, `target_understands`, `target_produces` and `target_cdi_age` (the age of the form the answer is from) to each row + the same four for the distractor.
+
+Each word gets its answers from the child's CDI form closest in age that has it, within `max_age_diff` months. Of two equally close forms, the study's own word list (`custom`) wins, then the earlier form. Words without an answer get `NA`.
+
+Stimulus labels match CDI items by name, ignoring case. For labels named differently, the dataset's <a href="../../peekbank/codebook/#dataset_aux_data" target="_blank" class="whitespace-nowrap no-underline"><code>cdi_item_map</code></a> gives the item. Item-level CDI data is available from release 2026.3.
+
+| Argument | Default | |
+| --- | --- | --- |
+| `df` | required | a table with `subject_id`, `age` and `trial_type_id`|
+| `pb` | required | a client from `peekbank()`|
+| <code class="whitespace-nowrap">max_age_diff</code> | required | the furthest a CDI form's age may be from the row's age, in months |
+| `detailed` | FALSE | also add the other fields of the matched item, e.g. its `instrument_type` and `wordbank_item_id` |
+
+```r
+aoi_data_joined <- pb$aoi_timepoints |>
+  dplyr::left_join(pb$administrations) |>
+  dplyr::left_join(pb$trials)
+
+aoi_data_joined |>
+  nearest_cdi_items(pb, max_age_diff = 3)
+```
+
+<details class="[&_table]:text-sm [&_td]:whitespace-nowrap [&_td]:px-2 [&_th]:px-2 [&_pre]:text-[13px]!">
+<summary>Example: Matching CDI answers to trials</summary>
+
+These four trials in `aoi_data_joined` (shown once each, though the table has one row per timepoint)
+
+| subject_id | age | trial_id | trial_order | trial_type_id | … |
+| --- | --- | --- | --- | --- | --- |
+| 24 | 14 | 436 | 1 | 392 | … |
+| 24 | 14 | 437 | 2 | 502 | … |
+| 24 | 14 | 441 | 6 | 137 | … |
+| 24 | 14 | 444 | 10 | 787 | … |
+
+present these words, according to `pb$trial_types` and `pb$stimuli`:
+
+| trial_type_id | target | distractor |
+| --- | --- | --- |
+| 392 | cup | book |
+| 502 | drum | train |
+| 137 | blocks | chair |
+| 787 | plate | broom |
+
+The child's WG form at 14 months has these answers in <code class="whitespace-nowrap">{'unnest_aux(pb$subjects, "cdi_items")'}</code>, and no item for "drum":
+
+| subject_id | … | instrument_type | age | item | understands | produces |
+| --- | --- | --- | --- | --- | --- | --- |
+| 24 | … | wg | 14 | cup | TRUE | FALSE |
+| 24 | … | wg | 14 | book | TRUE | TRUE |
+| 24 | … | wg | 14 | train | TRUE | FALSE |
+| 24 | … | wg | 14 | block | TRUE | TRUE |
+| 24 | … | wg | 14 | chair | TRUE | FALSE |
+| 24 | … | wg | 14 | plate | FALSE | FALSE |
+| 24 | … | wg | 14 | broom | TRUE | FALSE |
+
+Running the code example above adds the target's answers to every row of these trials. "blocks" gets the answers for `block` through the dataset's `cdi_item_map`, and "drum" gets `NA`:
+
+| trial_type_id | target_cdi_item | target_understands | target_produces | target_cdi_age |
+| --- | --- | --- | --- | --- |
+| 392 | cup | TRUE | FALSE | 14 |
+| 502 | NA | NA | NA | NA |
+| 137 | block | TRUE | TRUE | 14 |
+| 787 | plate | FALSE | FALSE | 14 |
+
+and the distractor's in the same way:
+
+| trial_type_id | distractor_cdi_item | distractor_understands | distractor_produces | distractor_cdi_age |
+| --- | --- | --- | --- | --- |
+| 392 | book | TRUE | TRUE | 14 |
+| 502 | train | TRUE | FALSE | 14 |
+| 137 | chair | TRUE | FALSE | 14 |
+| 787 | broom | TRUE | FALSE | 14 |
 
 </details>
