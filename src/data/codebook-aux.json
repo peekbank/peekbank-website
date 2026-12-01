@@ -6,7 +6,7 @@
    {
     "name": "cdi_item_map",
     "type": "JSON",
-    "description": "stimulus labels that differ from the CDI item they stand for, e.g. doggy for dog (from release 2026.3)",
+    "description": "(from release 2026.3 onward) stimulus labels that differ from the CDI item they stand for, per language, e.g. doggy for dog in English",
     "children": [
      {
       "name": "label",
@@ -14,9 +14,14 @@
       "description": "original_stimulus_label of a stimulus in the dataset"
      },
      {
+      "name": "language",
+      "type": "string array",
+      "description": "ISO 639-2/B code of the language the label and its CDI item are in (e.g. eng)"
+     },
+     {
       "name": "item",
       "type": "string array",
-      "description": "the cdi_items item that label stands for, at the same position"
+      "description": "the cdi_items item that label stands for in that language, at the same position"
      }
     ]
    }
@@ -66,7 +71,7 @@
    {
     "name": "cdi_items",
     "type": "JSON",
-    "description": "item-level CDI answers, one record per form a parent filled in (from release 2026.3)",
+    "description": "(from release 2026.3 onward) item-level CDI answers, one record per form a parent filled in",
     "children": [
      {
       "name": "instrument_type",
