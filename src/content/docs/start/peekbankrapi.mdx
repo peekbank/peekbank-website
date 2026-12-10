@@ -251,7 +251,7 @@ The norms cover English (American) only:
 - WG and WG short form, comprehension and production, 8 to 18 months
 - WS and WS short form, production, 16 to 30 months
 
-WG and WS use the 2022 American English norms, the short forms the MB-CDI short-form norms: Level I for WG short and Level IIA for WS short.
+WG and WS use the 2022 American English norms, the short forms the MB-CDI short-form norms: Level I for WG short, and for WS short Level IIA for form A and Level IIB for form B. A WS short score uses the norms of the form specified by its `short_form_version`. If unknown, we default to the norms for form A. Scores have `short_form_version` from release 2026.3 onward.
 
 | Argument | Default | |
 | --- | --- | --- |
@@ -294,7 +294,7 @@ Matches each row of a table with a `subject_id` and an `age`, e.g. `pb$administr
 - one row per matched score, in the input table's order
 - the columns of the input table and the columns the table supplied as the `cdi` input argument, with the score's age as `cdi_age`
 
-Each row gets assigned the closest score of every language, form and measure within `max_age_diff` months. Rows without any are dropped.
+Each row gets assigned the closest score of every language, form and measure within `max_age_diff` months, with WS short's forms A and B counted as different forms where the scores have a `short_form_version` (from release 2026.3 onward). Rows without any are dropped.
 
 | Argument | Default | |
 | --- | --- | --- |

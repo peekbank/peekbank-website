@@ -42,6 +42,11 @@
       "description": "CDI version/instrument used (wg, ws, wgshort or wsshort)"
      },
      {
+      "name": "short_form_version",
+      "type": "string",
+      "description": "(from release 2026.3 onward) which of the two parallel WS short forms (A or B) the score is on, on wsshort scores only. Present whenever the form is known."
+     },
+     {
       "name": "measure",
       "type": "string",
       "description": "CDI measure (comprehension or production)"
@@ -81,7 +86,7 @@
      {
       "name": "short_form_version",
       "type": "string",
-      "description": "which WS short form (A or B), on wsshort records only"
+      "description": "which of the two parallel WS short forms (A or B), on wsshort records only. Present whenever the form is known."
      },
      {
       "name": "language",
