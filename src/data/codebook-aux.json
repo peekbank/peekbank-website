@@ -185,6 +185,18 @@
     ]
    },
    {
+    "name": "wordbank",
+    "type": "JSON",
+    "description": "(from release 2026.3 onward) for a child whose cdi_items come from Wordbank, the data needed to link it to Wordbank (in addition to the lab_subject_id with is Wordbank's internal_study_id).",
+    "children": [
+     {
+      "name": "dataset_origin_name",
+      "type": "string",
+      "description": "the Wordbank dataset the child is in"
+     }
+    ]
+   },
+   {
     "name": "native_language_non_iso",
     "type": "string",
     "description": "name of participants' native language if the language is not represented in ISO 639-2",
