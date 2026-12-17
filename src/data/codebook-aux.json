@@ -6,7 +6,7 @@
    {
     "name": "cdi_item_map",
     "type": "JSON",
-    "description": "(from release 2026.3 onward) stimulus labels that differ from the CDI item they stand for, per language, e.g. doggy for dog in English",
+    "description": "(from release 2027.1 onward) stimulus labels that differ from the CDI item they stand for, per language, e.g. doggy for dog in English",
     "children": [
      {
       "name": "label",
@@ -44,7 +44,7 @@
      {
       "name": "short_form_version",
       "type": "string",
-      "description": "(from release 2026.3 onward) which of the two parallel WS short forms (A or B) the score is on, on wsshort scores only. Present whenever the form is known."
+      "description": "(from release 2027.1 onward) which of the two parallel WS short forms (A or B) the score is on, on wsshort scores only. Present whenever the form is known."
      },
      {
       "name": "measure",
@@ -76,7 +76,7 @@
    {
     "name": "cdi_items",
     "type": "JSON",
-    "description": "(from release 2026.3 onward) item-level CDI answers, one record per form a parent filled in",
+    "description": "(from release 2027.1 onward) item-level CDI answers, one record per form a parent filled in",
     "children": [
      {
       "name": "instrument_type",
@@ -187,7 +187,7 @@
    {
     "name": "wordbank",
     "type": "JSON",
-    "description": "(from release 2026.3 onward) for a child whose cdi_items come from Wordbank, the data needed to link it to Wordbank (in addition to the lab_subject_id with is Wordbank's internal_study_id).",
+    "description": "(from release 2027.1 onward) for a child whose cdi_items come from Wordbank, the data needed to link it to Wordbank (in addition to the lab_subject_id with is Wordbank's internal_study_id).",
     "children": [
      {
       "name": "dataset_origin_name",
