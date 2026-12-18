@@ -93,6 +93,7 @@ export default defineConfig({
       ],
       components: {
         ThemeProvider: "./src/components/overrides/DisableDark.astro",
+        Footer: "./src/components/overrides/Footer.astro",
       },
       sidebar: [
         {
